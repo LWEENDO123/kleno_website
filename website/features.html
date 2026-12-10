@@ -1,345 +1,560 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kleno â€“ App Features</title>
-
-  <style>
-    :root{
-      --accent:#66D4FF;
-      --bg:#ffffff;
-      --text:#111;
-      --muted:#666;
-      --card:#f9f9fb;
-      --max-width:900px;
-      --gap:16px;
-    }
-
-    /* Base */
-    html,body{height:100%;margin:0;background:var(--bg);color:var(--text);font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
-    a{color:var(--accent);text-decoration:none}
-    img,video{max-width:100%;height:auto;display:block;border-radius:12px;border:1px solid #eaeaea}
-    .container{max-width:var(--max-width);margin:0 auto;padding:18px}
-
-    /* Header */
-    .header{display:flex;align-items:center;gap:12px;padding:12px 0}
-    .logo{width:44px;height:44px;border-radius:10px;background:var(--accent);display:flex;align-items:center;justify-content:center;color:#000;font-weight:700}
-    .title{font-size:18px;font-weight:700}
-
-    /* Section */
-    .features-section{padding:8px 0}
-    .section-title{text-align:center;font-size:20px;margin:8px 0 18px 0}
-    .feature-block{background:var(--card);padding:14px;border-radius:12px;margin-bottom:14px;box-shadow:0 1px 0 rgba(0,0,0,0.03)}
-    .feature-block h3{font-size:16px;margin:0 0 8px 0;color:var(--accent)}
-    .feature-intro{font-size:14px;color:var(--muted);margin:0 0 10px 0;line-height:1.45}
-
-    /* Steps */
-    .steps-list{list-style:decimal;padding-left:18px;margin:0}
-    .steps-list li{margin-bottom:12px;display:flex;flex-direction:column;gap:8px}
-    .steps-list p{margin:0;font-size:14px;line-height:1.4}
-    .steps-list img{max-width:100%;border-radius:10px}
-
-    /* Video */
-    .video-wrapper{margin-top:8px}
-    .video-title{font-size:15px;margin-bottom:8px;font-weight:600}
-    .video-container{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:10px}
-    .video-container video, .video-container iframe{position:absolute;inset:0;width:100%;height:100%;border-radius:10px}
-
-    /* Download area */
-    .download-section{background:#fff;padding:14px;border-radius:12px;margin:18px 0;display:flex;flex-direction:column;gap:10px;align-items:center;box-shadow:0 1px 0 rgba(0,0,0,0.03)}
-    .download-section h3{font-size:16px;margin:0}
-    .download-section p{font-size:13px;color:var(--muted);margin:0;text-align:center}
-    .download-btn{background:var(--accent);color:#000;padding:12px 18px;border-radius:10px;border:none;font-weight:700;font-size:15px;cursor:pointer;width:100%;max-width:320px}
-    .status-text{font-size:13px;color:green;display:none}
-
-    /* Platform note */
-    .platform-note{background:#fff;padding:12px;border-radius:10px;border:1px solid #eee;margin-bottom:18px;font-size:13px;color:var(--muted)}
-    .platform-note h4{margin:0 0 6px 0;font-size:14px;color:var(--text)}
-
-    /* Modal */
-    .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:999;align-items:center;justify-content:center;padding:16px}
-    .modal-content{background:#fff;width:100%;max-width:420px;border-radius:12px;padding:16px}
-    .terms-box{max-height:50vh;overflow:auto;padding:8px;border-radius:8px;border:1px solid #eee;font-size:13px;color:var(--muted);margin-bottom:12px}
-    .agree-btn{background:#000;color:#fff;padding:10px;border-radius:8px;border:none;width:100%;font-weight:700}
-
-    /* Small tweaks for very small screens */
-    @media (max-width:420px){
-      :root{--gap:12px}
-      .container{padding:12px}
-      .section-title{font-size:18px}
-      .feature-block{padding:12px}
-      .download-btn{padding:12px}
-    }
-
-    /* Larger screens (tablet) keep comfortable spacing */
-    @media (min-width:700px){
-      .section-title{font-size:24px}
-      .feature-block{display:flex;gap:14px;align-items:flex-start}
-      .feature-block .content{flex:1}
-      .feature-block .media{width:260px;flex-shrink:0}
-      .steps-list img{max-width:260px}
-      .video-container{max-width:420px}
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0AA0DF" />
+  <title>App Walkthrough &amp; Feature Guide | KLENO</title>
+  <meta name="description" content="Step-by-step guide to using KLENO: book 1-tap Yango rides, follow doorstep Google Maps directions, check campus walking times, and manage boarding houses." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css?v=20261210-3" />
 </head>
 <body>
-  <div class="container">
-    <header class="header" role="banner">
-      <div class="logo" aria-hidden="true">K</div>
-      <div>
-        <div class="title">Kleno</div>
-        <div style="font-size:12px;color:var(--muted)">Student transport & boarding helper</div>
+
+  <!-- STICKY HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-lockup" href="/" aria-label="KLENO Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5L12 3l9 7.5"></path>
+            <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
+            <path d="M9 21v-6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v6"></path>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">KLENO</span>
+          <span class="brand-sub">App Guide &amp; Walkthrough</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="#yango-guide">Yango Guide</a>
+        <a href="#maps-guide">Google Maps</a>
+        <a href="#smart-features">Search &amp; Alerts</a>
+        <a class="active" href="/features.html">App Guide</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="header-cta" data-open-download>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          Download App
+        </button>
+        <button type="button" class="menu-toggle" id="menuToggleBtn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Open navigation menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
       </div>
-    </header>
+    </div>
 
-    <main class="features-section" role="main" aria-labelledby="featuresTitle">
-      <h1 id="featuresTitle" class="section-title">What Kleno Helps Students Do</h1>
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <a href="/">Home</a>
+      <a href="#yango-guide">Yango Ride Guide</a>
+      <a href="#maps-guide">Google Maps Guide</a>
+      <a href="#smart-features">Commute &amp; Filters</a>
+      <a href="#landlord-tools">For Landlords</a>
+      <a href="#download-section">Download APK</a>
+      <button type="button" class="btn-primary" data-open-download>Download Android APK</button>
+    </div>
+  </header>
 
-      <!-- YANGO -->
-      <article class="feature-block" aria-labelledby="yangoTitle">
-        <div class="content">
-          <h3 id="yangoTitle">ðŸš• Book a Yango Ride Easily</h3>
-          <p class="feature-intro">Request a Yango ride from the app and travel to the closest accessible point.</p>
+  <main>
+    <!-- GUIDE HERO -->
+    <section class="guide-hero">
+      <div class="container">
+        <div class="guide-hero-inner">
+          <span class="eyebrow-pill">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Step-by-Step Student &amp; Landlord Walkthrough
+          </span>
+          <h1>KLENO App Walkthrough &amp; Guides</h1>
+          <p>
+            See exactly how KLENO takes you from browsing verified boarding houses to calling landlords directly and arriving safely at the gate with Yango and Google Maps.
+          </p>
 
-          <ol class="steps-list" aria-label="Yango booking steps">
-            <li>
-              <p><strong>Tap the Yango icon</strong> inside the Kleno app.</p>
-              <img src="/images/Yango_icon_1.jpg" alt="Yango icon" loading="lazy">
-            </li>
-            <li>
-              <p>Yango opens and loads nearby cars.</p>
-              <img src="/images/Yango_icon_2.jpg" alt="Nearby cars" loading="lazy">
-            </li>
-            <li>
-              <p>Tap the <strong>Where to</strong> field.</p>
-              <img src="/images/yango_loading.jpg" alt="Yango loading" loading="lazy">
-            </li>
-            <li>
-              <p>it will auto Adjust the map pin on the map please do not touch the pin as you might change destination.</p>
-              <img src="/images/nearby_cars.jpg" alt="Nearby cars on map" loading="lazy">
-            </li>
-            <li>
-              <p>the pin will move to the right destination and you can click the "DONE" button to see your request</button>.</p>
-              <img src="/images/pointer_done.jpg" alt="Confirm route" loading="lazy">
-            </li>
-            <li>
-              <p>Tap <strong>Request Ride</strong>.</p>
-              <img src="/images/click_done.jpg" alt="Request ride" loading="lazy">
-            </li>
-          </ol>
-
-          <div class="video-wrapper" style="margin-top:10px">
-            <div class="video-title">ðŸŽ¥ Video Tutorial: Booking a Ride</div>
-            <div class="video-container" aria-hidden="false">
-              <video src="/video/yango_tutorial.mp4" controls preload="metadata" aria-label="Yango tutorial"></video>
-            </div>
+          <div class="anchor-pills">
+            <a class="anchor-pill" href="#yango-guide">Yango Ride Guide</a>
+            <a class="anchor-pill" href="#maps-guide">Google Maps Guide</a>
+            <a class="anchor-pill" href="#smart-features">Commute &amp; Filters</a>
+            <a class="anchor-pill" href="#landlord-tools">For Landlords</a>
+            <a class="anchor-pill" href="#download-section">Download APK</a>
           </div>
         </div>
-      </article>
+      </div>
+    </section>
 
-      <!-- GOOGLE MAPS -->
-      <article class="feature-block" aria-labelledby="mapsTitle">
-        <div class="content">
-          <h3 id="mapsTitle">ðŸ—ºï¸ Find a Boarding House Using Google Maps</h3>
-          <p class="feature-intro">When cars cannot reach narrow roads, Kleno pins the closest walking point for accurate navigation.</p>
-
-          <ol class="steps-list" aria-label="Google maps steps">
-            <li>
-              <p><strong>Tap the Google Maps icon</strong> and allow location access.</p>
-              <img src="/images/google.jpg" alt="Google Maps icon" loading="lazy">
-            </li>
-            <li>
-              <p>Google Maps opens with directions.</p>
-              <img src="/images/google_2.jpg" alt="Google directions" loading="lazy">
-            </li>
-            <li>
-              <p>Tap <strong>Start</strong> or <strong>Preview</strong>.</p>
-              <img src="/images/google_3.jpg" alt="Google start preview" loading="lazy">
-            </li>
-            <li>
-              <p>Confirm arrival using map or satellite view.</p>
-              <img src="/images/google_3.jpg" alt="Map confirmation" loading="lazy">
-            </li>
-          </ol>
+    <!-- SECTION 1: YANGO RIDE GUIDE -->
+    <section class="section" id="yango-guide">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Step-by-Step Ride Integration</span>
+          <h2 class="section-title">Book a Yango Ride Straight to the Gate in One Tap</h2>
+          <p class="section-subtitle">
+            KLENO pre-fills the boarding house's verified drop-off point in Yango so you never have to guess street names or drag the map pin manually.
+          </p>
         </div>
-      </article>
 
-      <!-- PROXY -->
-      <article class="feature-block" aria-labelledby="proxyTitle">
-        <div class="content">
-          <h3 id="proxyTitle">ðŸ“ Proxy Location</h3>
-          <p class="feature-intro">Find boarding houses closest to your current location.</p>
+        <div class="walkthrough-overview reveal-target">
+          <div>
+            <span class="eyebrow-pill" style="margin-bottom:12px;">Pre-Filled Destination</span>
+            <h3 style="font-size:24px;margin-bottom:10px;">How 1-Tap Yango Works</h3>
+            <p style="color:var(--kleno-muted);font-size:15px;margin-bottom:14px;">
+              Whether you are visiting a boarding house for a viewing, meeting friends, or heading back home safely, tapping the Yango button on any listing automatically passes the verified destination coordinates.
+            </p>
+            <p style="font-size:13px;color:var(--kleno-navy);background:var(--kleno-primary-tint);padding:12px 14px;border-radius:12px;border:1px solid rgba(10,160,223,0.22);">
+              <strong>Tip:</strong> Let Yango auto-adjust the pin to the pre-filled point before tapping <em>Done</em> so your driver lands right at the closest accessible gate.
+            </p>
+          </div>
+          <img src="/images/guide_yango_ride.jpg" alt="KLENO pre-filling a Yango ride destination" />
         </div>
-      </article>
 
-      <!-- BUS STOP -->
-      <article class="feature-block" aria-labelledby="busTitle">
-        <div class="content">
-          <h3 id="busTitle">ðŸšŒ Bus Stop & Public Transport</h3>
-          <ul style="margin:8px 0 0 18px;padding:0;color:var(--muted);font-size:14px;line-height:1.5">
-            <li>Which bus to take</li>
-            <li>Estimated transport cost</li>
-            <li>Drop-off points</li>
-            <li>Walking directions</li>
-          </ul>
+        <div class="steps-grid">
+          <article class="step-card reveal-target">
+            <div class="step-card-head">
+              <span class="step-num">1</span>
+              <h3>Tap the Yango Icon</h3>
+            </div>
+            <p>Open any boarding house detail page inside KLENO and tap the Yango quick-action button.</p>
+            <img src="/images/Yango_icon_1.jpg" alt="Step 1: Tap the Yango icon in KLENO" loading="lazy" />
+          </article>
+
+          <article class="step-card reveal-target">
+            <div class="step-card-head">
+              <span class="step-num">2</span>
+              <h3>Yango Loads Nearby Cars</h3>
+            </div>
+            <p>The Yango app launches automatically and scans for available drivers around your pickup area.</p>
+            <img src="/images/Yango_icon_2.jpg" alt="Step 2: Yango loads nearby drivers" loading="lazy" />
+          </article>
+
+          <article class="step-card reveal-target">
+            <div class="step-card-head">
+              <span class="step-num">3</span>
+              <h3>Tap "Where to?"</h3>
+            </div>
+            <p>Tap the destination field so Yango displays the pre-loaded route details from KLENO.</p>
+            <img src="/images/yango_loading.jpg" alt="Step 3: Tap Where to field in Yango" loading="lazy" />
+          </article>
+
+          <article class="step-card reveal-target">
+            <div class="step-card-head">
+              <span class="step-num">4</span>
+              <h3>Keep the Auto-Adjusted Pin</h3>
+            </div>
+            <p>Wait briefly as the map pin locks onto the verified boarding house drop-off. Avoid dragging the pin manually.</p>
+            <img src="/images/nearby_cars.jpg" alt="Step 4: Auto-adjusted destination pin on Yango map" loading="lazy" />
+          </article>
+
+          <article class="step-card reveal-target">
+            <div class="step-card-head">
+              <span class="step-num">5</span>
+              <h3>Tap "DONE" to Confirm</h3>
+            </div>
+            <p>Once the pin settles on the exact destination, tap <strong>DONE</strong> to preview your ride fare and route.</p>
+            <img src="/images/pointer_done.jpg" alt="Step 5: Tap DONE to confirm destination" loading="lazy" />
+          </article>
+
+          <article class="step-card reveal-target">
+            <div class="step-card-head">
+              <span class="step-num">6</span>
+              <h3>Tap "Request Ride"</h3>
+            </div>
+            <p>Choose your ride option and tap <strong>Request Ride</strong> to head straight to the boarding house.</p>
+            <img src="/images/click_done.jpg" alt="Step 6: Tap Request Ride in Yango" loading="lazy" />
+          </article>
         </div>
-      </article>
 
-      <!-- YEARBOOK -->
-      <article class="feature-block" aria-labelledby="yearbookTitle">
-        <div class="content">
-          <h3 id="yearbookTitle">ðŸ“¸ Student Yearbook</h3>
-          <p class="feature-intro">Capture memories linked to university events.</p>
+        <div class="video-theater reveal-target">
+          <h3>Video Tutorial: Booking a Yango Ride Through KLENO</h3>
+          <p>Watch the 1-minute screen walkthrough showing every tap from KLENO to your confirmed Yango pickup.</p>
+          <div class="video-frame">
+            <video src="/video/yango_tutorial.mp4" controls preload="metadata" aria-label="Yango booking video tutorial"></video>
+          </div>
         </div>
-      </article>
-    </main>
+      </div>
+    </section>
 
-    <!-- DOWNLOAD -->
-<section class="download-section" aria-labelledby="downloadTitle">
-  <h3 id="downloadTitle">Download Kleno (Beta)</h3>
-  <p>Please read and agree to the beta terms before downloading.</p>
-
-  <div style="width:100%;max-width:360px;display:flex;gap:10px;flex-direction:column;align-items:center">
-    <button id="openTermsBtn" class="download-btn" aria-haspopup="dialog" aria-controls="termsModal">Download APK</button>
-    <div class="status-text" id="downloadStatus" role="status" aria-live="polite">Your download is in progressâ€¦</div>
-  </div>
-</section>
-
-<script>
-  const DOWNLOAD_URL = 'https://allocated-organizer-y95frn.t3.storageapi.dev/kleno.apk?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=tid__WjBeZAdBGIpuzLxVMRFGGjbNW_zwqgHIThSFciMIDSwIupfjU%2F20261031%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261031T203556Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=019837646e01dec34d82ce6f2c4534336acbdc110f99136d8de0eff9a44a762d'
-
-  // Open modal (keeps existing modal behavior)
-  document.getElementById('openTermsBtn').addEventListener('click', function () {
-    const modal = document.getElementById('termsModal');
-    modal.style.display = 'flex';
-    modal.setAttribute('aria-hidden', 'false');
-    // Move focus into modal for accessibility
-    const firstFocusable = modal.querySelector('.agree-btn');
-    if (firstFocusable) firstFocusable.focus();
-  });
-
-  // Called when user agrees in the modal
-  async function startDownload() {
-    const modal = document.getElementById('termsModal');
-    modal.style.display = 'none';
-    modal.setAttribute('aria-hidden', 'true');
-
-    const status = document.getElementById('downloadStatus');
-    status.style.display = 'block';
-    status.textContent = 'Preparing downloadâ€¦';
-
-    try {
-      status.textContent = 'Starting downloadâ€¦';
-      window.location.href = DOWNLOAD_URL;
-
-      // Optionally hide status after a short delay
-      setTimeout(() => { status.style.display = 'none'; }, 5000);
-    } catch (err) {
-      console.error(err);
-      status.style.display = 'block';
-      status.style.color = 'crimson';
-      status.textContent = 'Download failed. Please try again later.';
-      // Restore color after a while
-      setTimeout(() => {
-        status.style.color = 'green';
-      }, 4000);
-    }
-  }
-
-  // Close modal on Escape and outside click (keeps existing behavior)
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') {
-      const modal = document.getElementById('termsModal');
-      if (modal.style.display === 'flex') {
-        modal.style.display = 'none';
-        modal.setAttribute('aria-hidden', 'true');
-      }
-    }
-  });
-
-  document.addEventListener('click', function (e) {
-    const modal = document.getElementById('termsModal');
-    if (modal.style.display === 'flex' && e.target === modal) {
-      modal.style.display = 'none';
-      modal.setAttribute('aria-hidden', 'true');
-    }
-  });
-
-  // Ensure the modal's agree button calls this updated startDownload function
-  const agreeBtn = document.querySelector('.agree-btn');
-  if (agreeBtn) {
-    agreeBtn.removeAttribute('onclick');
-    agreeBtn.addEventListener('click', startDownload);
-  }
-</script>
-
-
-    <!-- PLATFORM NOTE -->
-    <aside class="platform-note" aria-label="Platform availability">
-      <h4>Platform availability</h4>
-      <p><strong>Android:</strong> Available now. <strong>Minimum:</strong> Android 6.0 (Marshmallow) or above. We recommend at least <strong>1 GB free storage</strong> to make installation easier â€” this is a recommendation for smoother installation and does not mean the app will permanently consume that space.</p>
-      <p><strong>iOS:</strong> Coming soon. We will announce supported iOS versions when the iOS build is ready.</p>
-    </aside>
-
-    <!-- MODAL -->
-    <div class="modal" id="termsModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <div class="modal-content">
-        <h4 id="modalTitle">Kleno Beta â€“ Terms & Conditions</h4>
-        <div class="terms-box">
-          <p>Kleno is currently in beta. Features may change and minor issues may occur.</p>
-          <ul>
-            <li>Performance may vary</li>
-            <li>Features may update</li>
-            <li>Feedback is appreciated</li>
-          </ul>
+    <!-- SECTION 2: GOOGLE MAPS GUIDE -->
+    <section class="section" id="maps-guide" style="background: var(--kleno-surface); border-top: 1px solid var(--kleno-border); border-bottom: 1px solid var(--kleno-border);">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Turn-by-Turn Walking &amp; Driving</span>
+          <h2 class="section-title">Doorstep Navigation With Google Maps</h2>
+          <p class="section-subtitle">
+            When boarding houses sit along quiet side lanes or off main roads, KLENO pins the exact gate and closest walking point in Google Maps.
+          </p>
         </div>
-        <button class="agree-btn" onclick="startDownload()">I Agree & Download</button>
+
+        <div class="walkthrough-overview reveal-target">
+          <div>
+            <span class="eyebrow-pill" style="margin-bottom:12px;">Exact Coordinates</span>
+            <h3 style="font-size:24px;margin-bottom:10px;">Never Miss a Turn or Gate</h3>
+            <p style="color:var(--kleno-muted);font-size:15px;margin-bottom:14px;">
+              Tap the Google Maps button on any listing to open turn-by-turn directions from your live GPS location directly to the property entrance.
+            </p>
+            <p style="font-size:13px;color:var(--kleno-navy);background:var(--kleno-primary-tint);padding:12px 14px;border-radius:12px;border:1px solid rgba(10,160,223,0.22);">
+              <strong>Free Live Demo Inside:</strong> Want to test Maps &amp; Yango first? Use the built-in Live Demo inside KLENO without paying anything.
+            </p>
+          </div>
+          <img src="/images/guide_google_maps.jpg" alt="KLENO opening exact doorstep directions in Google Maps" loading="lazy" />
+        </div>
+
+        <div class="steps-grid" style="grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));">
+          <article class="step-card reveal-target">
+            <div class="step-card-head">
+              <span class="step-num">1</span>
+              <h3>Tap the Google Maps Icon</h3>
+            </div>
+            <p>Select the Google Maps quick action on the boarding house page and grant location access if prompted.</p>
+            <img src="/images/google.jpg" alt="Step 1: Tap Google Maps icon in KLENO" loading="lazy" />
+          </article>
+
+          <article class="step-card reveal-target">
+            <div class="step-card-head">
+              <span class="step-num">2</span>
+              <h3>Review the Route</h3>
+            </div>
+            <p>Google Maps opens with the verified house coordinates already loaded as your destination.</p>
+            <img src="/images/google_2.jpg" alt="Step 2: Google Maps route preview" loading="lazy" />
+          </article>
+
+          <article class="step-card reveal-target">
+            <div class="step-card-head">
+              <span class="step-num">3</span>
+              <h3>Tap Start or Preview</h3>
+            </div>
+            <p>Switch between walking or driving mode and tap <strong>Start</strong> for live turn-by-turn guidance.</p>
+            <img src="/images/google_3.jpg" alt="Step 3: Start navigation in Google Maps" loading="lazy" />
+          </article>
+
+          <article class="step-card reveal-target">
+            <div class="step-card-head">
+              <span class="step-num">4</span>
+              <h3>Confirm Gate Arrival</h3>
+            </div>
+            <p>Use Map or Satellite view as you approach so you spot the exact wall fence and gate effortlessly.</p>
+            <img src="/images/google_3.jpg" alt="Step 4: Confirm gate arrival on Google Maps" loading="lazy" />
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: COMMUTE, FILTERS, ALERTS & LANDLORD TOOLS -->
+    <section class="section" id="smart-features">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Built Around Student Life</span>
+          <h2 class="section-title">Smarter Search, Campus Commute Times &amp; Cluster Alerts</h2>
+          <p class="section-subtitle">
+            Every feature in KLENO is built to save students time, bus fare, and uncertainty — whether you are searching for a room or managing one.
+          </p>
+        </div>
+
+        <div class="capabilities-grid">
+          <article class="cap-card reveal-target">
+            <div class="cap-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+            </div>
+            <h3>Location &amp; Campus Walking Distance</h3>
+            <p>See approximate distance in meters and realistic walking minutes between each boarding house and your selected university before you ever call or travel.</p>
+          </article>
+
+          <article class="cap-card reveal-target">
+            <div class="cap-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+              </svg>
+            </div>
+            <h3>Room-Tier &amp; Gender Filters</h3>
+            <p>Filter listings by Single, 2-Shared, 3-Shared, or 4-Shared rooms, gender policy (Female, Male, or Mixed), availability status, and campus proximity.</p>
+          </article>
+
+          <article class="cap-card reveal-target">
+            <div class="cap-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+              </svg>
+            </div>
+            <h3>Campus Cluster Notifications</h3>
+            <p>When a new boarding house is added near overlapping Lusaka university clusters (UNZA, CUZ, UNILUS, Chreso), students in that cluster get notified right away.</p>
+          </article>
+
+          <article class="cap-card reveal-target" id="landlord-tools">
+            <div class="cap-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 21h18"></path>
+                <path d="M5 21V7l8-4v18"></path>
+                <path d="M19 21V11l-6-4"></path>
+              </svg>
+            </div>
+            <h3>Dedicated Landlord Portal</h3>
+            <p>Separate landlord accounts with automatic phone-number matching to existing properties, verified on-site location matching to nearby campuses, and clearly labeled 1&ndash;4 shared room photo slots.</p>
+          </article>
+
+          <article class="cap-card reveal-target">
+            <div class="cap-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+            </div>
+            <h3>Public Transport &amp; Campus Events</h3>
+            <ul>
+              <li>Bus stop &amp; route guidance with estimated transport cost</li>
+              <li>Student Yearbook &amp; campus events hub (rolling out)</li>
+            </ul>
+          </article>
+
+          <article class="cap-card reveal-target">
+            <div class="cap-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <path d="m9 12 2 2 4-4"></path>
+              </svg>
+            </div>
+            <h3>Self-Serve Mobile Money Unlock</h3>
+            <p>Upgrade seamlessly in-app via Airtel Money, MTN MoMo, or Zamtel Kwacha — ZMW 15 for your first 30 days, then ZMW 30/month with instant automatic activation.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: PLATFORM AVAILABILITY & DOWNLOAD -->
+    <section class="section" id="download-section" style="background: var(--kleno-surface); border-top: 1px solid var(--kleno-border);">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Install KLENO</span>
+          <h2 class="section-title">Platform Availability &amp; APK Download</h2>
+          <p class="section-subtitle">
+            Get started on Android right away. Free browsing and direct landlord calls are ready as soon as you sign up.
+          </p>
+        </div>
+
+        <div class="platform-grid" style="margin-bottom:28px;">
+          <div class="platform-card reveal-target">
+            <span class="platform-status platform-status--live">Available Now</span>
+            <h3 style="margin-bottom:8px;">Android App (APK)</h3>
+            <p style="font-size:14px;color:var(--kleno-muted);">
+              Requires <strong>Android 6.0 (Marshmallow)</strong> or higher. We recommend having at least <strong>1 GB free storage</strong> for smooth installation (the app itself takes only a small fraction of that space).
+            </p>
+          </div>
+
+          <div class="platform-card reveal-target">
+            <span class="platform-status platform-status--soon">Coming Soon</span>
+            <h3 style="margin-bottom:8px;">iOS &amp; Mobile Web</h3>
+            <p style="font-size:14px;color:var(--kleno-muted);">
+              Our dedicated iOS build is on the way, alongside our lightweight mobile web experience optimized for slow campus data connections.
+            </p>
+          </div>
+        </div>
+
+        <div class="cta-banner reveal-target">
+          <h2>Download KLENO for Android</h2>
+          <p>Review the quick release notes and tap confirm to download the latest signed KLENO APK directly.</p>
+          <div class="cta-banner-actions">
+            <button type="button" class="btn-primary" data-open-download>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              Download KLENO APK
+            </button>
+            <a class="btn-secondary" href="/">Back to Home</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand-lockup">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 10.5L12 3l9 7.5"></path>
+                <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
+                <path d="M9 21v-6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v6"></path>
+              </svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-name">KLENO</span>
+              <span class="brand-sub" style="color:#94A3B8;">Verified Student Accommodation</span>
+            </span>
+          </div>
+          <p>Connecting Zambian university students directly with verified boarding houses — transparent pricing, zero middlemen, and 1-tap doorstep navigation.</p>
+        </div>
+
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="/">Home</a>
+          <a href="#yango-guide">Yango Guide</a>
+          <a href="#maps-guide">Google Maps</a>
+          <a href="#smart-features">Commute &amp; Filters</a>
+          <a href="#landlord-tools">For Landlords</a>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span id="yearSpan">2026</span> KLENO. Built for student housing communities in Zambia.</span>
+        <span>Android 6.0+ &bull; Mobile Money Powered</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BETA TERMS & APK DOWNLOAD MODAL -->
+  <div class="modal-backdrop" id="termsModal" hidden role="dialog" aria-modal="true" aria-labelledby="termsModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h3 id="termsModalTitle">Download KLENO (Android)</h3>
+          <p style="font-size:13px;color:var(--kleno-muted);margin-top:4px;">Please review our quick release notes before installing.</p>
+        </div>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close download modal">&times;</button>
+      </div>
+
+      <div class="modal-terms-box">
+        <p><strong>KLENO Release Notes &amp; Requirements:</strong></p>
+        <ul>
+          <li>Android 6.0 (Marshmallow) or newer required.</li>
+          <li>Recommended: at least 1 GB free temporary space for smooth installation.</li>
+          <li>Direct landlord contact is free; optional Premium navigation is ZMW 15 for your first month (then ZMW 30/mo).</li>
+          <li>Some features like Yearbook &amp; Safe-Arrival Tracking are still rolling out.</li>
+        </ul>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-primary" id="confirmDownloadBtn" style="width:100%;">I Agree &amp; Download APK</button>
+        <button type="button" class="btn-secondary" id="cancelModalBtn" style="width:100%;">Cancel</button>
+      </div>
+
+      <div class="modal-status" id="downloadStatus" role="status" aria-live="polite" hidden>
+        Starting your KLENO APK download&hellip;
       </div>
     </div>
   </div>
 
   <script>
-    function openModal(){
+    (function () {
+      const yearSpan = document.getElementById('yearSpan');
+      if (yearSpan) yearSpan.textContent = String(new Date().getFullYear());
+
+      // Mobile navigation drawer
+      const menuBtn = document.getElementById('menuToggleBtn');
+      const drawer = document.getElementById('mobileDrawer');
+      if (menuBtn && drawer) {
+        menuBtn.addEventListener('click', () => {
+          const isHidden = drawer.hasAttribute('hidden');
+          if (isHidden) {
+            drawer.removeAttribute('hidden');
+            menuBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            drawer.setAttribute('hidden', '');
+            menuBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+        drawer.querySelectorAll('a, button').forEach((item) => {
+          item.addEventListener('click', () => {
+            drawer.setAttribute('hidden', '');
+            menuBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // Beta Terms & APK download modal (routed through /download-apk)
       const modal = document.getElementById('termsModal');
-      modal.style.display = 'flex';
-      modal.setAttribute('aria-hidden','false');
-    }
+      const closeModalBtn = document.getElementById('closeModalBtn');
+      const cancelModalBtn = document.getElementById('cancelModalBtn');
+      const confirmBtn = document.getElementById('confirmDownloadBtn');
+      const statusBox = document.getElementById('downloadStatus');
 
-    function startDownload(){
-      const modal = document.getElementById('termsModal');
-      modal.style.display = 'none';
-      modal.setAttribute('aria-hidden','true');
-      document.getElementById('downloadStatus').style.display = 'block';
+      function openModal() {
+        if (!modal) return;
+        modal.removeAttribute('hidden');
+        if (confirmBtn) confirmBtn.focus();
+      }
 
-      const link = document.createElement('a');
-      link.href = 'https://allocated-organizer-y95frn.t3.storageapi.dev/kleno.apk?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=tid__WjBeZAdBGIpuzLxVMRFGGjbNW_zwqgHIThSFciMIDSwIupfjU%2F20261031%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261031T203556Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=019837646e01dec34d82ce6f2c4534336acbdc110f99136d8de0eff9a44a762d'
-      link.download = 'kleno.apk';
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-    }
+      function closeModal() {
+        if (!modal) return;
+        modal.setAttribute('hidden', '');
+      }
 
-    // Close modal on Escape or outside click
-    document.addEventListener('keydown', function(e){
-      if(e.key === 'Escape'){
-        const modal = document.getElementById('termsModal');
-        if(modal.style.display === 'flex'){
-          modal.style.display = 'none';
-          modal.setAttribute('aria-hidden','true');
+      document.querySelectorAll('[data-open-download]').forEach((trigger) => {
+        trigger.addEventListener('click', openModal);
+      });
+
+      if (closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
+      if (cancelModalBtn) cancelModalBtn.addEventListener('click', closeModal);
+
+      if (modal) {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeModal();
+        });
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal && !modal.hasAttribute('hidden')) {
+          closeModal();
         }
-      }
-    });
+      });
 
-    document.addEventListener('click', function(e){
-      const modal = document.getElementById('termsModal');
-      if(modal.style.display === 'flex' && e.target === modal){
-        modal.style.display = 'none';
-        modal.setAttribute('aria-hidden','true');
+      if (confirmBtn) {
+        confirmBtn.addEventListener('click', () => {
+          if (statusBox) statusBox.removeAttribute('hidden');
+          window.location.href = '/download-apk';
+          window.setTimeout(() => {
+            closeModal();
+            if (statusBox) statusBox.setAttribute('hidden', '');
+          }, 2600);
+        });
       }
-    });
+
+      // Progressive scroll-reveal animation
+      if ('IntersectionObserver' in window) {
+        const targets = document.querySelectorAll('.reveal-target');
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.remove('is-pending');
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+        );
+
+        targets.forEach((el) => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top > window.innerHeight * 0.95) {
+            el.classList.add('is-pending');
+            observer.observe(el);
+          } else {
+            el.classList.add('is-visible');
+          }
+        });
+      }
+    })();
   </script>
 </body>
 </html>
-

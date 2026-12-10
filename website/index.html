@@ -2,234 +2,860 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Kleno – Find Student Boarding Houses Easily</title>
-
-  <style>
-    :root{
-      --brand-blue:#66D4FF;
-      --black:#000;
-      --white:#fff;
-      --muted:#6b7280;
-      --card-bg:#ffffff;
-      --surface:#f7f7f8;
-      --radius:12px;
-    }
-
-    *{box-sizing:border-box;margin:0;padding:0;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif}
-    body{background:var(--surface);color:var(--black);line-height:1.5;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
-    a{color:inherit;text-decoration:none}
-
-    /* Header */
-    header{background:var(--black);color:var(--white);padding:16px;display:flex;align-items:center;justify-content:space-between}
-    header h1{font-size:20px;color:var(--brand-blue);letter-spacing:0.4px}
-    .menu-btn{background:none;border:0;color:var(--white);font-size:20px;cursor:pointer}
-    nav{display:none;flex-direction:column;background:var(--black)}
-    nav a{color:var(--white);padding:12px 16px;border-top:1px solid rgba(255,255,255,0.04);font-weight:600}
-    nav a:hover{color:var(--brand-blue);background:#111}
-
-    /* Hero */
-    .hero{background:linear-gradient(135deg,var(--brand-blue),#9be5ff);padding:56px 16px;text-align:center}
-    .hero h2{font-size:28px;margin-bottom:12px;color:#012;letter-spacing:0.2px}
-    .hero p{font-size:16px;color:#042;max-width:820px;margin:0 auto 20px}
-    .hero .cta{display:inline-block;background:var(--black);color:var(--white);padding:12px 20px;border-radius:10px;font-weight:700}
-
-    /* Layout */
-    main{max-width:1100px;margin:28px auto;padding:0 16px}
-    section{margin-bottom:36px}
-    section h3{font-size:20px;text-align:center;margin-bottom:12px;color:#0b2540}
-    section p{color:var(--muted);text-align:center;max-width:820px;margin:0 auto}
-
-    /* Features grid */
-    .features{display:grid;grid-template-columns:repeat(1,1fr);gap:16px;margin-top:20px}
-    .feature{background:var(--card-bg);border-radius:var(--radius);padding:18px;border:1px solid rgba(15,23,42,0.04)}
-    .feature h4{color:var(--brand-blue);margin-bottom:8px;font-size:16px}
-    .feature p{color:var(--muted);font-size:14px}
-
-    /* Tier comparison */
-    .tiers{display:flex;flex-direction:column;gap:16px;margin-top:18px}
-    .tier-card{background:var(--card-bg);border-radius:var(--radius);padding:18px;border:1px solid rgba(15,23,42,0.04);box-shadow:0 6px 18px rgba(2,6,23,0.04)}
-    .tier-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-    .tier-title{font-size:18px;color:var(--brand-blue);font-weight:700}
-    .tier-list{list-style:none;padding:0;margin:8px 0 0}
-    .tier-list li{padding:8px 0;border-bottom:1px dashed rgba(15,23,42,0.03);display:flex;align-items:center;gap:10px;color:#111}
-    .tier-list li:last-child{border-bottom:0}
-    .badge{display:inline-block;padding:6px 10px;border-radius:999px;font-weight:700;font-size:13px}
-    .badge-yes{background:#e6fffb;color:#00664d}
-    .badge-no{background:#fff7ed;color:#7a3e00}
-    .tier-cta{margin-top:14px;text-align:center}
-
-    /* Pricing line */
-    .promo{font-weight:800;color:#0b2540;margin-top:10px;text-align:center}
-
-    /* Download area */
-    .download-row{display:flex;flex-direction:column;gap:12px;align-items:center;margin-top:18px}
-    .download-btn{background:var(--brand-blue);color:var(--black);padding:12px 20px;border-radius:10px;font-weight:800}
-    .secondary{background:transparent;border:1px solid rgba(0,0,0,0.06);padding:10px 16px;border-radius:10px;color:var(--muted)}
-
-    /* Guide */
-    .guide{background:#fff;padding:22px;border-radius:12px;border:1px solid rgba(15,23,42,0.04);text-align:center}
-
-    footer{background:var(--black);color:var(--white);padding:26px 16px;text-align:center;font-size:13px}
-    footer span{color:var(--brand-blue);font-weight:700}
-
-    @media(min-width:720px){
-      nav{display:flex;flex-direction:row;background:transparent}
-      nav a{color:var(--white);border-top:0;padding:0;margin-left:18px}
-      .features{grid-template-columns:repeat(3,1fr)}
-      .tiers{flex-direction:row}
-      .tier-card{flex:1}
-      .download-row{flex-direction:row}
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0AA0DF" />
+  <title>KLENO — Verified Student Boarding Houses. Zero Middlemen.</title>
+  <meta name="description" content="Find verified student boarding houses near Zambian universities. Call landlords directly for free, check live room availability and campus walking times, and get 1-tap Google Maps and Yango rides straight to the gate." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css?v=20261210-3" />
 </head>
 <body>
 
-  <header>
-    <h1>Kleno</h1>
-    <div style="display:flex;align-items:center;gap:12px">
-      <nav id="topNav" aria-label="Main navigation">
-        <a href="#about">About</a>
-        <a href="#features">Overview</a>
-        <a href="features.html">Features Guide</a>
+  <!-- STICKY HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-lockup" href="/" aria-label="KLENO Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5L12 3l9 7.5"></path>
+            <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
+            <path d="M9 21v-6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v6"></path>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">KLENO</span>
+          <span class="brand-sub">Student Accommodation</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#mission">Mission</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#landlords">For Landlords</a>
+        <a href="#pricing">Pricing</a>
+        <a href="/features.html">App Guide</a>
       </nav>
-      <button class="menu-btn" onclick="toggleMenu()" aria-label="Toggle menu">☰</button>
+
+      <div class="header-actions">
+        <button type="button" class="header-cta" data-open-download>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          Download App
+        </button>
+        <button type="button" class="menu-toggle" id="menuToggleBtn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Open navigation menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <a href="#mission">Mission</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#landlords">For Landlords</a>
+      <a href="#pricing">Pricing</a>
+      <a href="/features.html">App Guide</a>
+      <button type="button" class="btn-primary" data-open-download>Download Android APK</button>
     </div>
   </header>
 
-  <div class="hero" role="banner">
-    <h2>Find Student Boarding Houses, The Smart Way</h2>
-    <p>Discover verified boarding houses near universities with clear directions, real photos, and transport guidance — built for students, tested in the field.</p>
-    <a class="cta" href="features.html">View App Features</a>
-  </div>
-
   <main>
-    <section id="about">
-      <h3>What is Kleno?</h3>
-      <p>Kleno helps students find boarding houses without stress. Browse real listings, view rooms, locate places accurately, and get step-by-step directions — all in one app.</p>
-    </section>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow-pill">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Built for Zambian University Students &bull; Lusaka &amp; Growing
+          </span>
+          <h1 class="hero-title">
+            Find Verified Student Boarding Houses. <span class="accent">Skip the Middlemen.</span>
+          </h1>
+          <p class="hero-copy">
+            Call boarding house landlords directly for free, inspect real rooms with live open spaces and campus walking times, and launch 1-tap Google Maps or Yango rides straight to the gate.
+          </p>
 
-    <section id="features">
-      <h3>Why Students Use Kleno</h3>
-      <div class="features" role="list">
-        <div class="feature" role="listitem">
-          <h4>Verified Boarding Houses</h4>
-          <p>Trusted listings near your university, curated and checked for accuracy.</p>
-        </div>
-
-        <div class="feature" role="listitem">
-          <h4>Real Photos</h4>
-          <p>See actual rooms and shared spaces before you visit.</p>
-        </div>
-
-        <div class="feature" role="listitem">
-          <h4>Smart Directions</h4>
-          <p>Google Maps integration for reliable navigation (Premium).</p>
-        </div>
-
-        <div class="feature" role="listitem">
-          <h4>Ride Guidance</h4>
-          <p>Quick Yango ride links to get you to the house safely (Premium).</p>
-        </div>
-
-        <div class="feature" role="listitem">
-          <h4>Nearby Results</h4>
-          <p>Find places closest to your campus and transport hubs.</p>
-        </div>
-
-        <div class="feature" role="listitem">
-          <h4>Student Yearbook & Events</h4>
-          <p>Capture and relive your university journey; view campus events.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="tiers" aria-labelledby="tiers-heading">
-      <h3 id="tiers-heading"></h3>
-
-      <div class="tiers">
-        <div class="tier-card" aria-labelledby="free-title">
-          <div class="tier-header">
-            <div id="free-title" class="tier-title">Free Plan (Beta)</div>
-            <div class="badge badge-yes">Beta</div>
+          <div class="hero-cta-row">
+            <button type="button" class="btn-primary" data-open-download>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              Download Android App
+            </button>
+            <a class="btn-secondary" href="/features.html">
+              See How It Works
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
           </div>
 
-          <ul class="tier-list" aria-hidden="false">
-            <li><span class="badge badge-yes">✔</span> Browse boarding houses</li>
-            <li><span class="badge badge-yes">✔</span> Check room availability</li>
-            <li><span class="badge badge-yes">✔</span> View yearbook & events</li>
-            <li><span class="badge badge-yes">✔</span> Direct landlord contact — <strong>free during beta</strong></li>
-            <li><span class="badge badge-no">✘</span> Maps & directions (Google) — Premium only</li>
-            <li><span class="badge badge-no">✘</span> Yango ride guidance — Premium only</li>
-            <li><span style="color:var(--muted)">Note: Some advanced features are under testing and may be restricted.</span></li>
-          </ul>
+          <a class="hero-watch-link" href="#watch-video">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" fill="rgba(10,160,223,0.16)"></circle>
+              <polygon points="10 8 16 12 10 16 10 8"></polygon>
+            </svg>
+            Watch 80-sec overview video &rarr;
+          </a>
 
-          <div class="tier-cta">
-            <p style="color:var(--muted);font-size:13px;margin-top:10px">Free plan gives you core browsing and landlord contact during this MVP phase.</p>
+          <div class="hero-trust-row">
+            <span class="trust-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              Direct Landlord Calls (Free)
+            </span>
+            <span class="trust-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              ZMW 15 First Month
+            </span>
+            <span class="trust-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              Airtel, MTN &amp; Zamtel
+            </span>
           </div>
         </div>
 
-        <div class="tier-card" aria-labelledby="premium-title">
-          <div class="tier-header">
-            <div id="premium-title" class="tier-title">Premium Plan</div>
-            <div class="badge" style="background:linear-gradient(90deg,#ffd966,#ffb347);color:#2b2b2b">Premium</div>
+        <div class="hero-visual">
+          <div class="float-badge float-badge--verified">
+            <span class="float-badge-dot" aria-hidden="true"></span>
+            Verified &bull; 3 Spaces Open
+          </div>
+          <div class="float-badge float-badge--commute">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0AA0DF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            10 min walk to Campus
           </div>
 
-          <ul class="tier-list">
-            <li><span class="badge badge-yes">✔</span> Browse boarding houses</li>
-            <li><span class="badge badge-yes">✔</span> Check room availability</li>
-            <li><span class="badge badge-yes">✔</span> View yearbook & events</li>
-            <li><span class="badge badge-yes">✔</span> Direct landlord contact</li>
-            <li><span class="badge badge-yes">✔</span> Maps & directions (Google)</li>
-            <li><span class="badge badge-yes">✔</span> Yango ride guidance</li>
-            <li><span style="color:var(--muted)">Some advanced features may still be under maintenance.</span></li>
-          </ul>
+          <div class="hero-card">
+            <img class="hero-main-img" src="/images/hero_house_exterior.jpg?v=20261210-2" alt="Real verified KLENO student boarding house exterior" />
+            <div class="hero-card-bar">
+              <div>
+                <div class="hero-card-title">Verified Campus Residence</div>
+                <div class="hero-card-meta">Single &amp; 2&ndash;4 Shared &bull; Direct Management Phone</div>
+              </div>
+              <span class="hero-price-pill">1-Tap Maps &amp; Yango</span>
+            </div>
+          </div>
 
-          <p class="promo">Early users promo: <strong>ZMW 75</strong> — Full price ZMW 150</p>
-
-          <div class="tier-cta">
-            <a class="download-btn" href="https://allocated-organizer-y95frn.t3.storageapi.dev/kleno.apk?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=tid__WjBeZAdBGIpuzLxVMRFGGjbNW_zwqgHIThSFciMIDSwIupfjU%2F20261031%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261031T203556Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=019837646e01dec34d82ce6f2c4534336acbdc110f99136d8de0eff9a44a762d" title="Download Kleno APK">Download App & Upgrade</a>
-            <div style="margin-top:8px">
-              <a class="secondary" href="features.html">Learn more about Premium</a>
+          <div class="hero-inset-card">
+            <img src="/images/hero_room_interior.jpg?v=20261210-2" alt="Real shared student boarding house room with bunk beds and wardrobes" />
+            <div>
+              <strong>Real Room Photos</strong>
+              <span>Inspect single &amp; shared spaces before you visit</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section aria-labelledby="download-heading">
-      <h3 id="download-heading">Get the App</h3>
+    <!-- ACTIVE CAMPUS CLUSTER BAR -->
+    <section class="cluster-strip" aria-label="Supported university clusters">
+      <div class="container cluster-inner">
+        <div class="cluster-label">
+          <strong>Active Lusaka Campus Clusters</strong>
+          <span>GPS proximity matching &amp; instant alerts for nearby universities</span>
+        </div>
 
-      <div class="download-row" role="region" aria-label="Download and install">
-       <a class="download-btn" href="https://allocated-organizer-y95frn.t3.storageapi.dev/kleno.apk?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=tid__WjBeZAdBGIpuzLxVMRFGGjbNW_zwqgHIThSFciMIDSwIupfjU%2F20261031%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261031T203556Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=019837646e01dec34d82ce6f2c4534336acbdc110f99136d8de0eff9a44a762d" title="Download Kleno APK">Download APK</a>
-        <a class="secondary" href="features.html">Read full feature guide</a>
+        <div class="campus-logos">
+          <div class="campus-pill">
+            <img src="/images/UNZA.png" alt="University of Zambia logo" />
+            <div>
+              <strong>UNZA</strong>
+              <span>Main Campus</span>
+            </div>
+          </div>
+          <div class="campus-pill">
+            <img src="/images/CUZ.jpg" alt="Cavendish University Zambia logo" />
+            <div>
+              <strong>Cavendish (CUZ)</strong>
+              <span>Lusaka</span>
+            </div>
+          </div>
+          <div class="campus-pill">
+            <img src="/images/UNILUS.jpg" alt="University of Lusaka logo" />
+            <div>
+              <strong>UNILUS</strong>
+              <span>Main Campus</span>
+            </div>
+          </div>
+          <div class="campus-pill">
+            <img src="/images/CHRESO.png" alt="Chreso University logo" />
+            <div>
+              <strong>Chreso</strong>
+              <span>University</span>
+            </div>
+          </div>
+        </div>
       </div>
+    </section>
 
-      <div style="margin-top:18px" class="guide">
-        <h4 style="margin-bottom:8px">Before You Download</h4>
-        <p style="color:var(--muted);max-width:760px;margin:0 auto">
-          This is an early beta release. During the beta, direct landlord contact is available for free to help listings and user feedback grow quickly.
-          Maps and ride guidance are part of Premium. Pricing will be adjusted as we scale — your usage and feedback will guide the final plan.
-        </p>
+    <!-- COMMUNITY PROBLEM & SOLUTION -->
+    <section class="section" id="mission">
+      <div class="container">
+        <div class="section-head reveal-target">
+          <span class="section-kicker">Why We Built KLENO</span>
+          <h2 class="section-title">No More Paying Brokers Just to See a Boarding House</h2>
+          <p class="section-subtitle">
+            Finding off-campus student housing shouldn't cost extra bus fares, viewing fees, or guesswork. KLENO connects students directly with verified properties and guides you straight to the gate.
+          </p>
+        </div>
+
+        <div class="compare-grid">
+          <article class="compare-card compare-card--old reveal-target">
+            <span class="compare-badge compare-badge--old">The Old Way</span>
+            <h3>Agents, Viewing Fees &amp; Guesswork</h3>
+            <p class="compare-lead">What students struggle with every semester before KLENO.</p>
+            <ul class="compare-list">
+              <li>
+                <span class="compare-icon compare-icon--no" aria-hidden="true">&#10005;</span>
+                <div><strong>Middleman &amp; viewing charges</strong> just to be introduced to the landlord.</div>
+              </li>
+              <li>
+                <span class="compare-icon compare-icon--no" aria-hidden="true">&#10005;</span>
+                <div><strong>Extra bus trips &amp; wasted time</strong> meeting agents at random junctions before seeing the place.</div>
+              </li>
+              <li>
+                <span class="compare-icon compare-icon--no" aria-hidden="true">&#10005;</span>
+                <div><strong>Outdated room availability</strong> — arriving only to hear the space is already taken.</div>
+              </li>
+              <li>
+                <span class="compare-icon compare-icon--no" aria-hidden="true">&#10005;</span>
+                <div><strong>Hard-to-find side streets</strong> where guessing a ride pin leaves you blocks away.</div>
+              </li>
+            </ul>
+          </article>
+
+          <article class="compare-card compare-card--kleno reveal-target">
+            <span class="compare-badge compare-badge--kleno">The KLENO Way</span>
+            <h3>Direct, Safe &amp; Student-Priced</h3>
+            <p class="compare-lead">Built around transparency, personal safety, and real affordability.</p>
+            <ul class="compare-list">
+              <li>
+                <span class="compare-icon compare-icon--yes" aria-hidden="true">&#10003;</span>
+                <div><strong>Call the landlord directly for free</strong> — zero agent commissions, zero hidden fees.</div>
+              </li>
+              <li>
+                <span class="compare-icon compare-icon--yes" aria-hidden="true">&#10003;</span>
+                <div><strong>Live room-tier availability</strong> — filter Single, 2, 3, or 4-shared rooms, gender policy, and honest monthly prices.</div>
+              </li>
+              <li>
+                <span class="compare-icon compare-icon--yes" aria-hidden="true">&#10003;</span>
+                <div><strong>Verified campus walking distance</strong> — know exact meters and walking minutes to your university before going.</div>
+              </li>
+              <li>
+                <span class="compare-icon compare-icon--yes" aria-hidden="true">&#10003;</span>
+                <div><strong>1-tap Google Maps &amp; Yango ride to the gate</strong> — visit on your schedule, visit friends, or get home safely.</div>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-STEP STORY -->
+    <section class="section" id="how-it-works" style="background: var(--kleno-surface); border-top: 1px solid var(--kleno-border); border-bottom: 1px solid var(--kleno-border);">
+      <div class="container">
+        <div class="section-head reveal-target">
+          <span class="section-kicker">How KLENO Works</span>
+          <h2 class="section-title">From Your Phone Straight to the Gate in 3 Steps</h2>
+          <p class="section-subtitle">
+            Designed to be effortless even on slow mobile data — no clutter, no middlemen, just verified homes near your campus.
+          </p>
+        </div>
+
+        <div class="story-grid">
+          <article class="story-card reveal-target">
+            <div class="story-media">
+              <img src="/images/step1_call_landlord.jpg?v=20261210-2" alt="University student on campus lawn calling a boarding house landlord directly" loading="lazy" />
+            </div>
+            <div class="story-body">
+              <span class="story-step">Step 01 &bull; Call the Landlord</span>
+              <h3>Call the Landlord Directly</h3>
+              <p>Browse verified boarding houses near your campus and call the landlord straight from the listing — no agents, no viewing fees.</p>
+            </div>
+          </article>
+
+          <article class="story-card reveal-target">
+            <div class="story-media">
+              <img src="/images/step2_arrange_viewing.jpg?v=20261210-2" alt="University student with backpack and folder checking her phone to arrange a boarding house viewing day" loading="lazy" />
+            </div>
+            <div class="story-body">
+              <span class="story-step">Step 02 &bull; Arrange Your Visit</span>
+              <h3>Agree on a Viewing Day</h3>
+              <p>Talk directly with the landlord or caretaker to pick a day and time that works for you to inspect the rooms and confirm availability in person.</p>
+            </div>
+          </article>
+
+          <article class="story-card reveal-target">
+            <div class="story-media">
+              <img src="/images/step3_book_ride.jpg?v=20261210-2" alt="University student with backpack checking his smartphone for directions and ride arrival" loading="lazy" />
+            </div>
+            <div class="story-body">
+              <span class="story-step">Step 03 &bull; Arrive at the Gate</span>
+              <h3>Go There With Google Maps or Yango</h3>
+              <p>When it is time to visit, tap once inside KLENO to launch Google Maps directions or a pre-filled Yango ride straight to the boarding house gate.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- WATCH KLENO EXPLAINER AD -->
+    <section class="section ad-showcase-section" id="watch-video" style="border-bottom: 1px solid var(--kleno-border);">
+      <div class="container">
+        <div class="section-head reveal-target">
+          <span class="section-kicker">Watch KLENO in Action</span>
+          <h2 class="section-title">See How KLENO Works in 80 Seconds</h2>
+          <p class="section-subtitle">
+            Watch our quick walkthrough showing how KLENO helps university students find verified boarding houses, contact landlords directly, and arrive straight at the gate.
+          </p>
+        </div>
+
+        <div class="ad-cinema-card reveal-target">
+          <div class="ad-video-wrap">
+            <video id="klenoAdVideo" src="/video/kleno_ad.mp4" poster="/images/hero_house_exterior.jpg?v=20261210-2" controls playsinline preload="metadata" aria-label="KLENO explainer video"></video>
+            <button type="button" class="ad-play-overlay" id="adPlayOverlay" aria-label="Play 80-second KLENO overview video">
+              <span class="ad-play-btn" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" style="margin-left:3px;">
+                  <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                </svg>
+              </span>
+              <span class="ad-play-pill">Play 1:20 Overview</span>
+            </button>
+          </div>
+
+          <div class="ad-highlights-row">
+            <div class="ad-highlight-pills">
+              <span class="ad-highlight-pill"><span>&#10003;</span> Direct Landlord Calls</span>
+              <span class="ad-highlight-pill"><span>&#10003;</span> Live Room Availability</span>
+              <span class="ad-highlight-pill"><span>&#10003;</span> 1-Tap Google Maps &amp; Yango</span>
+            </div>
+            <button type="button" class="btn-white" style="padding:10px 18px;font-size:13px;" data-open-download>
+              Download Android App
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE DOORSTEP NAVIGATION PREVIEW -->
+    <section class="section" id="navigation-preview">
+      <div class="container">
+        <div class="section-head reveal-target">
+          <span class="section-kicker">See It Before You Pay</span>
+          <h2 class="section-title">Preview Doorstep Navigation With Our Free Live Demo</h2>
+          <p class="section-subtitle">
+            Cautious about paying online before testing? KLENO includes a built-in free Live Demo so you can see exactly how Google Maps and Yango pre-fill your route before spending a single kwacha.
+          </p>
+        </div>
+
+        <div class="demo-panel reveal-target">
+          <div class="demo-layout">
+            <div>
+              <div class="demo-tabs" role="tablist" aria-label="Navigation preview modes">
+                <button type="button" class="demo-tab-btn active" role="tab" aria-selected="true" data-demo-tab="maps">
+                  Google Maps Route
+                </button>
+                <button type="button" class="demo-tab-btn" role="tab" aria-selected="false" data-demo-tab="yango">
+                  1-Tap Yango Ride
+                </button>
+              </div>
+
+              <div class="demo-copy-card" id="demoMapsPanel">
+                <h3>Exact Doorstep Route in Google Maps</h3>
+                <p>When a boarding house sits off main avenues or narrow lanes, KLENO sends verified coordinates directly into Google Maps so you never get lost.</p>
+                <ul class="demo-bullets">
+                  <li><span>&#10003;</span> Opens straight from any boarding house card</li>
+                  <li><span>&#10003;</span> Shows walking, driving, or public transport times</li>
+                  <li><span>&#10003;</span> Works hand-in-hand with campus distance badges</li>
+                </ul>
+              </div>
+
+              <div class="demo-copy-card" id="demoYangoPanel" hidden>
+                <h3>Pre-Filled Yango Pickup &amp; Destination</h3>
+                <p>Going for a room viewing, visiting friends, or heading back home safely at night? Tap once and Yango opens with the exact destination already set.</p>
+                <ul class="demo-bullets">
+                  <li><span>&#10003;</span> No manual map-pin dragging or wrong drop-offs</li>
+                  <li><span>&#10003;</span> Ideal for safe arrival directly at the gate</li>
+                  <li><span>&#10003;</span> Step-by-step video &amp; photo guide included in-app</li>
+                </ul>
+              </div>
+
+              <div class="trust-callout">
+                <strong>Try Before You Subscribe:</strong> Inside the KLENO app, open the interactive <em>Live Yango &amp; Maps Demo</em> to test both buttons risk-free anytime.
+              </div>
+            </div>
+
+            <div class="demo-screen-frame">
+              <img id="demoPreviewImg" src="/images/guide_google_maps.jpg" alt="KLENO opening exact doorstep route in Google Maps" loading="lazy" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOR LANDLORDS & MANAGERS -->
+    <section class="landlord-band" id="landlords">
+      <div class="container landlord-grid">
+        <div class="reveal-target">
+          <span class="landlord-kicker">For Boarding House Owners &amp; Managers</span>
+          <h2 class="section-title" style="color:#FFFFFF;">Manage Rooms &amp; Reach Nearby Campuses Automatically</h2>
+          <p class="landlord-copy">
+            KLENO gives landlords a dedicated portal separate from student accounts — built to innovate on the already existing functionality and help you fill open spaces faster.
+          </p>
+          <div style="margin-top:24px;display:flex;flex-wrap:wrap;gap:12px;">
+            <button type="button" class="btn-white" data-open-download>Get KLENO for Landlords</button>
+            <a class="btn-secondary" style="background:transparent;color:#FFFFFF;border-color:rgba(255,255,255,0.28);" href="/features.html#landlord-tools">Explore Portal Features</a>
+          </div>
+        </div>
+
+        <div class="landlord-features reveal-target">
+          <div class="landlord-feature-card">
+            <h3>Auto Phone Linking</h3>
+            <p>Already listed on KLENO? Sign up with your management phone number to automatically claim and manage your existing property.</p>
+          </div>
+          <div class="landlord-feature-card">
+            <h3>Verified Location &amp; Campus Matching</h3>
+            <p>To protect students from fake listings, every boarding house location is verified in person or through a trusted on-site verification link before being matched to nearby university clusters.</p>
+          </div>
+          <div class="landlord-feature-card">
+            <h3>Room-Tier Photo Slots</h3>
+            <p>Upload photos clearly organized by 1, 2, 3, or 4-shared rooms so students see the exact space and price they are inquiring about.</p>
+          </div>
+          <div class="landlord-feature-card">
+            <h3>Instant Cluster Alerts</h3>
+            <p>When you add a property or open up spaces, students subscribed to that campus cluster receive real-time availability alerts.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STUDENT-FIRST PRICING -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-head reveal-target">
+          <span class="section-kicker">Student-Friendly Pricing</span>
+          <h2 class="section-title">Browse &amp; Call for Free. Unlock Navigation for Just ZMW 15.</h2>
+          <p class="section-subtitle">
+            Simple, transparent pricing built for student budgets — our Premium plan is ZMW 30/month, and every new student gets 50% off their first 30 days at ZMW 15 with instant Mobile Money activation.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- FREE TIER -->
+          <article class="price-card reveal-target">
+            <div class="price-tier-label">Essential Search</div>
+            <h3>Free Plan</h3>
+            <div class="price-row">
+              <span class="price-amount">ZMW 0</span>
+              <span class="price-period">/ forever free</span>
+            </div>
+            <p class="price-note">Everything you need to discover houses and call landlords.</p>
+
+            <ul class="price-list">
+              <li>
+                <span class="price-check price-check--green" aria-hidden="true">&#10003;</span>
+                <div><strong>Browse verified boarding houses</strong><span class="price-subtext">Filter by university, room type &amp; gender</span></div>
+              </li>
+              <li>
+                <span class="price-check price-check--green" aria-hidden="true">&#10003;</span>
+                <div><strong>Check live room availability</strong><span class="price-subtext">Real open spaces &amp; walking times to campus</span></div>
+              </li>
+              <li>
+                <span class="price-check price-check--green" aria-hidden="true">&#10003;</span>
+                <div><strong>Direct landlord contact</strong><span class="price-subtext">Call or message management directly — free</span></div>
+              </li>
+              <li>
+                <span class="price-check price-check--green" aria-hidden="true">&#10003;</span>
+                <div><strong>Free Live Maps &amp; Yango Demo</strong><span class="price-subtext">Test how doorstep navigation works before upgrading</span></div>
+              </li>
+              <li>
+                <span class="price-check price-check--lock" aria-hidden="true">&#128274;</span>
+                <div><strong>Real-house Maps &amp; Yango directions</strong><span class="price-subtext">Unlocked on Premium</span></div>
+              </li>
+            </ul>
+
+            <button type="button" class="btn-secondary" style="width:100%;" data-open-download>Start Free on Android</button>
+          </article>
+
+          <!-- PREMIUM TIER -->
+          <article class="price-card price-card--premium reveal-target">
+            <span class="popular-badge">50% OFF FIRST MONTH</span>
+            <div class="price-tier-label">Full Student Access</div>
+            <h3>Premium Plan</h3>
+            <div class="price-row">
+              <span class="price-amount">ZMW 15</span>
+              <span class="price-strike">ZMW 30</span>
+              <span class="price-period">/ first 30 days</span>
+            </div>
+            <p class="price-note">50% off your first month to experience KLENO in the real world, then ZMW 30/month.</p>
+
+            <ul class="price-list">
+              <li>
+                <span class="price-check price-check--mint" aria-hidden="true">&#10003;</span>
+                <div><strong>Everything in Free Plan</strong><span class="price-subtext">Full browsing, filters &amp; direct landlord calls</span></div>
+              </li>
+              <li>
+                <span class="price-check price-check--mint" aria-hidden="true">&#10003;</span>
+                <div><strong>1-Tap Google Maps Doorstep Routes</strong><span class="price-subtext">Functional &amp; Active across listed houses</span></div>
+              </li>
+              <li>
+                <span class="price-check price-check--mint" aria-hidden="true">&#10003;</span>
+                <div><strong>1-Tap Pre-Filled Yango Ride Booking</strong><span class="price-subtext">Functional &amp; Active — arrive straight at the gate</span></div>
+              </li>
+              <li>
+                <span class="price-check price-check--mint" aria-hidden="true">&#10003;</span>
+                <div><strong>Pin Favorite Houses &amp; Instant Unlock</strong><span class="price-subtext">Self-serve 30-day activation right after payment</span></div>
+              </li>
+              <li>
+                <span class="price-check price-check--soon" aria-hidden="true">&#9881;</span>
+                <div><strong>Safe-Arrival Tracking &amp; Yearbook Events</strong><span class="price-subtext">In development &amp; rolling out</span></div>
+              </li>
+            </ul>
+
+            <button type="button" class="btn-white" style="width:100%;" data-open-download>Download &amp; Try for ZMW 15</button>
+          </article>
+        </div>
+
+        <div class="operators-bar reveal-target">
+          <p>Automated self-serve Mobile Money unlock — no waiting for manual approval:</p>
+          <div class="operator-chips">
+            <span class="operator-chip">
+              <img src="/images/AIRTEL.webp" alt="Airtel Money" loading="lazy" />
+              Airtel Money
+            </span>
+            <span class="operator-chip">
+              <img src="/images/MTN.webp" alt="MTN MoMo" loading="lazy" />
+              MTN MoMo
+            </span>
+            <span class="operator-chip">
+              <img src="/images/ZAMTEL.png" alt="Zamtel Kwacha" loading="lazy" />
+              Zamtel Kwacha
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" style="background: var(--kleno-surface); border-top: 1px solid var(--kleno-border); border-bottom: 1px solid var(--kleno-border);">
+      <div class="container">
+        <div class="section-head reveal-target">
+          <span class="section-kicker">Common Questions</span>
+          <h2 class="section-title">Everything Students &amp; Landlords Ask</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item reveal-target" open>
+            <summary>
+              How does the ZMW 15 first month and ZMW 30 monthly plan work?
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              KLENO Premium is ZMW 30/month. To make getting started easy for every student, your first 30 days are 50% off at ZMW 15 — giving you full access to 1-tap Google Maps directions, pre-filled Yango rides, and saved favorites right away.
+            </div>
+          </details>
+
+          <details class="faq-item reveal-target">
+            <summary>
+              Can I verify how Google Maps &amp; Yango work before paying?
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              Yes! Inside the KLENO app, open the free Live Demo to test both Google Maps doorstep directions and pre-filled Yango ride booking on a sample listing before you spend a single kwacha.
+            </div>
+          </details>
+
+          <details class="faq-item reveal-target">
+            <summary>
+              Do I pay KLENO any agent or viewing fee to contact a landlord?
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              Never. Direct landlord contact is part of our Free Plan so you can call boarding house management directly without paying middlemen or viewing fees.
+            </div>
+          </details>
+
+          <details class="faq-item reveal-target">
+            <summary>
+              Which phones are supported right now?
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              The Android APK is available for download right here (Android 6.0 Marshmallow and above). An iOS build is coming soon alongside our mobile-friendly web experience.
+            </div>
+          </details>
+
+          <details class="faq-item reveal-target">
+            <summary>
+              How do landlords list or claim their boarding house?
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              Choose the Landlord role on onboarding. If your property is already listed, signing up with that management phone number links your boarding house automatically. New properties have their location verified in person or via a trusted on-site verification link before being matched to nearby university clusters and uploading photos per room tier (1&ndash;4 shared).
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA BANNER -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-banner reveal-target">
+          <h2>Ready to Find Your Next Boarding House Without Stress?</h2>
+          <p>Download the KLENO Android app to browse verified student homes, check walking times to campus, and talk directly to landlords today.</p>
+          <div class="cta-banner-actions">
+            <button type="button" class="btn-primary" data-open-download>
+              Download KLENO APK
+            </button>
+            <a class="btn-secondary" href="/features.html">View Step-by-Step App Guide</a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <p>© <span>Kleno</span> — Helping students find boarding houses with confidence.</p>
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand-lockup">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 10.5L12 3l9 7.5"></path>
+                <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
+                <path d="M9 21v-6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v6"></path>
+              </svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-name">KLENO</span>
+              <span class="brand-sub" style="color:#94A3B8;">Verified Student Accommodation</span>
+            </span>
+          </div>
+          <p>Connecting Zambian university students directly with verified boarding houses — transparent pricing, zero middlemen, and 1-tap doorstep navigation.</p>
+        </div>
+
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="#mission">Mission</a>
+          <a href="#how-it-works">How It Works</a>
+          <a href="#watch-video">Watch Video</a>
+          <a href="#landlords">For Landlords</a>
+          <a href="#pricing">Pricing</a>
+          <a href="/features.html">App Guide</a>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span id="yearSpan">2026</span> KLENO. Built for student housing communities in Zambia.</span>
+        <span>Android 6.0+ &bull; Mobile Money Powered</span>
+      </div>
+    </div>
   </footer>
 
-  <script>
-    function toggleMenu(){
-      const nav = document.getElementById('topNav');
-      if(!nav) return;
-      nav.style.display = (nav.style.display === 'flex' || nav.style.display === 'block') ? 'none' : 'flex';
-    }
+  <!-- BETA TERMS & APK DOWNLOAD MODAL -->
+  <div class="modal-backdrop" id="termsModal" hidden role="dialog" aria-modal="true" aria-labelledby="termsModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h3 id="termsModalTitle">Download KLENO (Android)</h3>
+          <p style="font-size:13px;color:var(--kleno-muted);margin-top:4px;">Please review our quick release notes before installing.</p>
+        </div>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close download modal">&times;</button>
+      </div>
 
-    // Progressive enhancement: ensure nav shows on larger screens
-    function handleResize(){ if(window.innerWidth >= 720){ document.getElementById('topNav').style.display = 'flex'; } }
-    window.addEventListener('resize', handleResize);
-    handleResize();
+      <div class="modal-terms-box">
+        <p><strong>KLENO Release Notes &amp; Requirements:</strong></p>
+        <ul>
+          <li>Android 6.0 (Marshmallow) or newer required.</li>
+          <li>Recommended: at least 1 GB free temporary space for smooth installation.</li>
+          <li>Direct landlord contact is free; optional Premium navigation is ZMW 15 for your first month (then ZMW 30/mo).</li>
+          <li>Some features like Yearbook &amp; Safe-Arrival Tracking are still rolling out.</li>
+        </ul>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-primary" id="confirmDownloadBtn" style="width:100%;">I Agree &amp; Download APK</button>
+        <button type="button" class="btn-secondary" id="cancelModalBtn" style="width:100%;">Cancel</button>
+      </div>
+
+      <div class="modal-status" id="downloadStatus" role="status" aria-live="polite" hidden>
+        Starting your KLENO APK download&hellip;
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const yearSpan = document.getElementById('yearSpan');
+      if (yearSpan) yearSpan.textContent = String(new Date().getFullYear());
+
+      // Mobile navigation drawer
+      const menuBtn = document.getElementById('menuToggleBtn');
+      const drawer = document.getElementById('mobileDrawer');
+      if (menuBtn && drawer) {
+        menuBtn.addEventListener('click', () => {
+          const isHidden = drawer.hasAttribute('hidden');
+          if (isHidden) {
+            drawer.removeAttribute('hidden');
+            menuBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            drawer.setAttribute('hidden', '');
+            menuBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+        drawer.querySelectorAll('a, button').forEach((item) => {
+          item.addEventListener('click', () => {
+            drawer.setAttribute('hidden', '');
+            menuBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // Explainer ad video overlay toggle
+      const adVideo = document.getElementById('klenoAdVideo');
+      const adOverlay = document.getElementById('adPlayOverlay');
+      if (adVideo && adOverlay) {
+        adOverlay.addEventListener('click', () => {
+          adOverlay.classList.add('is-hidden');
+          const p = adVideo.play();
+          if (p && typeof p.catch === 'function') {
+            p.catch(() => {
+              adOverlay.classList.remove('is-hidden');
+            });
+          }
+        });
+        adVideo.addEventListener('play', () => {
+          adOverlay.classList.add('is-hidden');
+        });
+        adVideo.addEventListener('ended', () => {
+          adOverlay.classList.remove('is-hidden');
+        });
+      }
+
+      // Interactive Maps / Yango demo switcher
+      const tabButtons = document.querySelectorAll('[data-demo-tab]');
+      const mapsPanel = document.getElementById('demoMapsPanel');
+      const yangoPanel = document.getElementById('demoYangoPanel');
+      const previewImg = document.getElementById('demoPreviewImg');
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.getAttribute('data-demo-tab');
+          tabButtons.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          if (mode === 'yango') {
+            mapsPanel.setAttribute('hidden', '');
+            yangoPanel.removeAttribute('hidden');
+            previewImg.src = '/images/guide_yango_ride.jpg';
+            previewImg.alt = 'KLENO pre-filled Yango ride booking preview';
+          } else {
+            yangoPanel.setAttribute('hidden', '');
+            mapsPanel.removeAttribute('hidden');
+            previewImg.src = '/images/guide_google_maps.jpg';
+            previewImg.alt = 'KLENO opening exact doorstep route in Google Maps';
+          }
+        });
+      });
+
+      // Beta Terms & APK download modal (routed through /download-apk)
+      const modal = document.getElementById('termsModal');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+      const cancelModalBtn = document.getElementById('cancelModalBtn');
+      const confirmBtn = document.getElementById('confirmDownloadBtn');
+      const statusBox = document.getElementById('downloadStatus');
+
+      function openModal() {
+        if (!modal) return;
+        modal.removeAttribute('hidden');
+        if (confirmBtn) confirmBtn.focus();
+      }
+
+      function closeModal() {
+        if (!modal) return;
+        modal.setAttribute('hidden', '');
+      }
+
+      document.querySelectorAll('[data-open-download]').forEach((trigger) => {
+        trigger.addEventListener('click', openModal);
+      });
+
+      if (closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
+      if (cancelModalBtn) cancelModalBtn.addEventListener('click', closeModal);
+
+      if (modal) {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeModal();
+        });
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal && !modal.hasAttribute('hidden')) {
+          closeModal();
+        }
+      });
+
+      if (confirmBtn) {
+        confirmBtn.addEventListener('click', () => {
+          if (statusBox) statusBox.removeAttribute('hidden');
+          window.location.href = '/download-apk';
+          window.setTimeout(() => {
+            closeModal();
+            if (statusBox) statusBox.setAttribute('hidden', '');
+          }, 2600);
+        });
+      }
+
+      // Progressive scroll-reveal animation
+      if ('IntersectionObserver' in window) {
+        const targets = document.querySelectorAll('.reveal-target');
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.remove('is-pending');
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+        );
+
+        targets.forEach((el) => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top > window.innerHeight * 0.95) {
+            el.classList.add('is-pending');
+            observer.observe(el);
+          } else {
+            el.classList.add('is-visible');
+          }
+        });
+      }
+    })();
   </script>
 </body>
 </html>

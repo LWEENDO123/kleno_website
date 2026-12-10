@@ -95,13 +95,7 @@ def download_apk():
             status_code=500
         )
 
-# --- Serve static assets ---
-app.mount("/images", StaticFiles(directory=str(BASE_DIR / "images")), name="images")
-app.mount("/video", StaticFiles(directory=str(BASE_DIR / "video")), name="video")
-# Mount the website folder so index.html, features.html, favicon.ico, etc. are served automatically
-app.mount("/", StaticFiles(directory=str(BASE_DIR / "website"), html=True), name="website")
-
-# Explicit routes for homepage and features
+# Explicit routes for homepage, features, and favicon (registered before root StaticFiles mount)
 @app.get("/")
 def homepage():
     """Serve index.html as the homepage."""
@@ -114,5 +108,14 @@ def features_page():
 
 @app.get("/favicon.ico")
 def favicon():
-    """Serve favicon.ico explicitly."""
-    return FileResponse(BASE_DIR / "website" / "favicon.ico")
+    """Serve favicon.ico if present, otherwise fall back to favicon.svg."""
+    ico_path = BASE_DIR / "website" / "favicon.ico"
+    if ico_path.is_file():
+        return FileResponse(ico_path)
+    return FileResponse(BASE_DIR / "website" / "favicon.svg", media_type="image/svg+xml")
+
+# --- Serve static assets ---
+app.mount("/images", StaticFiles(directory=str(BASE_DIR / "images")), name="images")
+app.mount("/video", StaticFiles(directory=str(BASE_DIR / "video")), name="video")
+# Mount the website folder so styles.css, favicon.svg, and static files are served automatically
+app.mount("/", StaticFiles(directory=str(BASE_DIR / "website"), html=True), name="website")
